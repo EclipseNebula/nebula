@@ -123,7 +123,7 @@ public class BaseCSSThemingTest extends AbstractVTestCase {
 	        });
 
 	    engine.setElementProvider(new SWTElementProvider());
-	    engine.setErrorHandler(e -> e.printStackTrace());
+	    // engine.setErrorHandler(e -> e.printStackTrace());
 	}
 
 	protected void checkColor(final String property, final ColorGetter getter) {
