@@ -517,7 +517,8 @@ public class RichTextEditorConfiguration {
 
 		for (ToolbarButton button : this.customButtons) {
 			// add the command for the callback
-			builder.append("CKEDITOR.instances.editor.addCommand('").append(button.getCommandName()).append("', {");
+			builder.append("CKEDITOR.instances.editor.addCommand(")
+					.append(toJavaScriptString(button.getCommandName())).append(", {");
 			builder.append("exec: function(edt) {");
 			if (button.getJavascriptToExecute() == null) {
 				builder.append("javaExecutionStarted();");
@@ -531,17 +532,28 @@ public class RichTextEditorConfiguration {
 			builder.append("}});");
 
 			// add the button
-			builder.append("CKEDITOR.instances.editor.ui.addButton('").append(button.getButtonName()).append("', {");
-			builder.append("label: '").append(button.getButtonLabel()).append("',");
-			builder.append("command: '").append(button.getCommandName()).append("',");
-			builder.append("toolbar: '").append(button.getToolbar()).append("',");
+			builder.append("CKEDITOR.instances.editor.ui.addButton(")
+					.append(toJavaScriptString(button.getButtonName())).append(", {");
+			builder.append("label: ").append(toJavaScriptString(button.getButtonLabel())).append(",");
+			builder.append("command: ").append(toJavaScriptString(button.getCommandName())).append(",");
+			builder.append("toolbar: ").append(toJavaScriptString(button.getToolbar())).append(",");
 			if (button.getIconURL() != null) {
-				builder.append("icon: '").append(button.getIconURL().toString()).append("',");
+				builder.append("icon: ").append(toJavaScriptString(button.getIconURL().toString())).append(",");
 			}
 			builder.append("});");
 		}
 
 		return builder.toString();
+	}
+
+	private static String toJavaScriptString(String value) {
+		return "'" + String.valueOf(value)
+				.replace("\\", "\\\\")
+				.replace("'", "\\'")
+				.replace("\r", "\\r")
+				.replace("\n", "\\n")
+				.replace("\u2028", "\\u2028")
+				.replace("\u2029", "\\u2029") + "'";
 	}
 
 	/**
